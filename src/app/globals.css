@@ -1,0 +1,172 @@
+@import "tailwindcss" source("..");
+
+/* TalentPilot design tokens — a dense, scannable ATS workspace.
+   Cool paper canvas, deep indigo chrome, electric indigo primary, lime highlights. */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f5f6fb;
+  --color-paper-2: #eceef7;
+  --color-card: #ffffff;
+  --color-ink: #12122e;
+  --color-ink-2: #43476a;
+  --color-ink-3: #7479a0;
+  --color-line: #e2e4f0;
+  --color-line-2: #eceef6;
+  --color-nav: #14123a;
+  --color-nav-2: #1f1c52;
+
+  --color-brand: var(--brand, #4f46e5);
+  --color-brand-600: color-mix(in oklab, var(--brand, #4f46e5) 84%, black);
+  --color-brand-soft: color-mix(in oklab, var(--brand, #4f46e5) 11%, white);
+  --color-brand-tint: color-mix(in oklab, var(--brand, #4f46e5) 5%, white);
+  --color-accent: var(--accent, #84cc16);
+  --color-accent-soft: color-mix(in oklab, var(--accent, #84cc16) 18%, white);
+  --color-accent-ink: color-mix(in oklab, var(--accent, #84cc16) 35%, #12210a);
+
+  /* Status semantics */
+  --color-lime: #4d7c0f;
+  --color-lime-soft: #ecfccb;
+  --color-mint: #047857;
+  --color-mint-soft: #d1fae5;
+  --color-amber: #b45309;
+  --color-amber-soft: #fef3c7;
+  --color-rose: #be123c;
+  --color-rose-soft: #ffe4e6;
+  --color-violet: #7e22ce;
+  --color-violet-soft: #f3e8ff;
+  --color-sky: #0369a1;
+  --color-sky-soft: #e0f2fe;
+  --color-slate: #64748b;
+  --color-slate-soft: #eef1f6;
+
+  --shadow-card: 0 1px 2px rgb(18 18 46 / 0.05), 0 4px 14px -8px rgb(18 18 46 / 0.12);
+  --shadow-pop: 0 18px 48px -16px rgb(18 18 46 / 0.34), 0 2px 6px rgb(18 18 46 / 0.06);
+  --shadow-lift: 0 10px 24px -12px rgb(79 70 229 / 0.45);
+
+  --animate-rise: rise 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 200ms ease both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-slide-in: slide-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--brand, #4f46e5) 22%, white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand, #4f46e5);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.font-display {
+  letter-spacing: -0.025em;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eceef7 0px, #f7f8fc 120px, #eceef7 240px);
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+  border-radius: 0.5rem;
+}
+
+.dot-live {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #d3d6e6 transparent;
+}
+
+.nav-scroll {
+  scrollbar-width: none;
+}
+.nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.canvas-wash {
+  background-image:
+    radial-gradient(circle at 10% 0%, color-mix(in oklab, var(--brand, #4f46e5) 9%, transparent), transparent 42%),
+    radial-gradient(circle at 95% 6%, color-mix(in oklab, var(--accent, #84cc16) 12%, transparent), transparent 38%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.prose-answer p + p {
+  margin-top: 0.55rem;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kanban drag affordance */
+.drop-target {
+  outline: 2px dashed color-mix(in oklab, var(--brand, #4f46e5) 55%, white);
+  outline-offset: -4px;
+  background: color-mix(in oklab, var(--brand, #4f46e5) 5%, white);
+}
+
+input[type="range"] {
+  accent-color: var(--brand, #4f46e5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, aside, .no-print { display: none !important; }
+  body { background: white; }
+  main { padding: 0 !important; }
+}
