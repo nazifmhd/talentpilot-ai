@@ -30,7 +30,7 @@ export function AiStatusBadge({ dark }: { dark?: boolean }) {
   useEffect(load, [load]);
   if (live === null) return null;
   return (
-    <span className={cx("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold ring-1 ring-inset", dark ? "bg-white/10 text-white/85 ring-white/15" : live ? "bg-lime-soft text-lime ring-lime/20" : "bg-slate-soft text-slate ring-slate/15")} title={live ? "AI assistants are online" : "AI assistants are answering from the rules engine"}>
+    <span className={cx("inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold ring-1 ring-inset", dark ? "bg-white/10 text-white/85 ring-white/15" : live ? "bg-lime-soft text-lime ring-lime/20" : "bg-slate-soft text-slate ring-slate/15")} title={live ? "AI assistants are online" : "AI assistants are answering from the rules engine"}>
       <span className={cx("h-1.5 w-1.5 rounded-full", live ? "dot-live bg-accent" : "bg-slate")} />
       {live ? "AI online" : "AI rules engine"}
     </span>
